@@ -1,0 +1,162 @@
+{
+  "info": {
+    "name": "WalletCore e Balances",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "walletcore_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "account_id_from",
+      "value": "f8df753c-3b58-43aa-8016-12aaa4f1ea3e"
+    },
+    {
+      "key": "account_id_to",
+      "value": "0216ea38-524f-4e85-8743-d484a8f7538e"
+    },
+    {
+      "key": "client_id",
+      "value": ""
+    },
+    {
+      "key": "balances_url",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "WalletCore",
+      "item": [
+        {
+          "name": "Criar cliente",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{walletcore_url}}/clients",
+              "host": [
+                "{{walletcore_url}}"
+              ],
+              "path": [
+                "clients"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@j.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Criar conta",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{walletcore_url}}/accounts",
+              "host": [
+                "{{walletcore_url}}"
+              ],
+              "path": [
+                "accounts"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"client_id\": \"{{client_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Registrar transferência",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{walletcore_url}}/transactions",
+              "host": [
+                "{{walletcore_url}}"
+              ],
+              "path": [
+                "transactions"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account_id_from\": \"{{account_id_from}}\",\n  \"account_id_to\": \"{{account_id_to}}\",\n  \"amount\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Balances",
+      "item": [
+        {
+          "name": "Consultar saldo da origem",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{balances_url}}/balances/{{account_id_from}}",
+              "host": [
+                "{{balances_url}}"
+              ],
+              "path": [
+                "balances",
+                "{{account_id_from}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consultar saldo do destino",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{balances_url}}/balances/{{account_id_to}}",
+              "host": [
+                "{{balances_url}}"
+              ],
+              "path": [
+                "balances",
+                "{{account_id_to}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "balances",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/consumer.test.js test/http.test.js",
+    "test:integration": "node --test test/mysql.integrations.test.js"
+  },
+  "dependencies": {
+    "fastify": "5.12.1",
+    "kafkajs": "2.2.4",
+    "mysql2": "3.22.4"
+  }
+}
