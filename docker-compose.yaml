@@ -17,7 +17,7 @@ services:
     build:
       context: ./balances
     ports:
-      - 3000:3000
+      - 3003:3003
     environment:
       MYSQL_HOST: mysql
       MYSQL_PORT: "3306"

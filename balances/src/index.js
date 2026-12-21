@@ -32,7 +32,7 @@ function shutdown() {
 
 const startup = (async () => {
   await startConsumer({ consumer, repository, logger: app.log, signal: controller.signal });
-  if (!controller.signal.aborted) await app.listen({ host: '0.0.0.0', port: 3000 });
+  if (!controller.signal.aborted) await app.listen({ host: '0.0.0.0', port: 3003 });
 })();
 
 process.once('SIGINT', shutdown);

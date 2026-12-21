@@ -9,7 +9,7 @@ O Balances (Node.js, pnpm e Fastify) consome apenas `balances` e mantém a proje
 Com Docker e Docker Compose instalados, execute na raiz do monorepo:
 
 ```sh
-docker-compose up -d
+docker-compose up -d --build
 ```
 
 O Compose aguarda o Kafka e o MySQL, cria os tópicos `transactions` e `balances`, aplica as migrations dos dois esquemas e executa os seeds antes de iniciar cada aplicação. Use `docker-compose ps -a` para conferir os serviços, incluindo os inicializadores de execução única. Na primeira subida, aguarde a compilação do WalletCore e a mensagem `Server is running` em `docker-compose logs goapp`. Para listar os tópicos:
@@ -25,7 +25,7 @@ docker-compose exec kafka kafka-topics --bootstrap-server kafka:29092 --list
 | WalletCore · `http://localhost:8080` | `POST /clients` | `{"name":"John Doe","email":"john@j.com"}` | `200` com `ID` do cliente |
 | WalletCore · `http://localhost:8080` | `POST /accounts` | `{"client_id":"<UUID do cliente>"}` | `200` com `ID` da conta |
 | WalletCore · `http://localhost:8080` | `POST /transactions` | `{"account_id_from":"<UUID de origem>","account_id_to":"<UUID de destino>","amount":1}` | `200` com os dados da transferência |
-| Balances · `http://localhost:3000` | `GET /balances/:account_id` | — | `200` com `{"account_id":"<UUID da conta>","balance":100}` |
+| Balances · `http://localhost:3003` | `GET /balances/:account_id` | — | `200` com `{"account_id":"<UUID da conta>","balance":100}` |
 
 Envie `Content-Type: application/json` nos POSTs. O GET retorna `400` quando o ID não é um UUID válido e `404` quando a conta ainda não está na projeção.
 
